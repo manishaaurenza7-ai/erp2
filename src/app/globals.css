@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-slate-100 text-slate-800 antialiased; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply bg-brand-700 text-white hover:bg-brand-800; }
+  .btn-secondary { @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+  .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+  .btn-ghost { @apply text-slate-600 hover:bg-slate-100; }
+  .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200 disabled:bg-slate-100 disabled:text-slate-500; }
+  .label { @apply mb-1 block text-xs font-medium text-slate-600; }
+  .card { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
+}
+
+.a4-sheet { width: 794px; min-height: 1123px; background: #fff; color: #1e293b; font-size: 12px; line-height: 1.45; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background: #fff !important; }
+  #app-root { display: none !important; }
+  .preview-overlay { position: static !important; background: none !important; overflow: visible !important; padding: 0 !important; display: block !important; }
+  .preview-toolbar { display: none !important; }
+  .preview-scroll { overflow: visible !important; padding: 0 !important; }
+  .a4-sheet { box-shadow: none !important; margin: 0 !important; width: 210mm !important; transform: none !important; }
+}
